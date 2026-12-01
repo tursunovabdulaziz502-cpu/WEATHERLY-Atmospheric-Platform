@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEATHERLY — Atmospheric Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23080F1D'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14.5' stroke='%2338BDF8' stroke-opacity='0.4' stroke-width='3'/%3E%3Ccircle cx='42' cy='23' r='9' fill='%23FBBF24'/%3E%3Cpath d='M23 46H43C47.4 46 51 42.4 51 38C51 33.9 47.9 30.5 43.9 30.1C42.5 24.8 37.7 21 32 21C25.4 21 20 26.4 20 33C20 33.3 20 33.7 20.1 34C16.6 34.9 14 38.1 14 41.8C14 44.1 15.9 46 18.2 46H23Z' fill='%2338BDF8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-icon">
+    <div class="ring"></div>
+    <span class="material-symbols-outlined">partly_cloudy_day</span>
+  </div>
+  <div class="loader-title">WEATHERLY</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#080F1D]/80 border-b border-white/5">
+  <div class="max-w-7xl mx-auto h-20 px-6 sm:px-8 flex items-center justify-between gap-6">
+    <a class="flex items-center gap-3 shrink-0" href="#">
+      <div class="logo-box"><span class="material-symbols-outlined">partly_cloudy_day</span></div>
+      <div class="flex flex-col">
+        <span class="text-lg font-bold tracking-wider text-white leading-none">WEATHERLY</span>
+        <span class="label mt-1" style="font-size:10px">Atmospheric Platform</span>
+      </div>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#94A3B8]">
+      <a class="nav-link active" href="#">Home</a>
+      <a class="nav-link" href="#hourly-forecast">Forecast</a>
+      <a class="nav-link" href="#weather-map">Weather Map</a>
+      <a class="nav-link" href="#insights">Insights</a>
+      <a class="nav-link" href="#footer">About</a>
+    </nav>
+    <div class="flex items-center gap-4 shrink-0">
+      <div class="relative hidden md:flex items-center">
+        <span class="material-symbols-outlined absolute left-3.5 text-[#94A3B8] text-[18px] pointer-events-none">search</span>
+        <input id="search" class="search-input" type="text" placeholder="Search city, airport or region...">
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="unit-switch">
+        <button class="unit-btn active" data-unit="C">°C</button>
+        <button class="unit-btn" data-unit="F">°F</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="pill pill-live">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#38BDF8]"></span>
+            </span>
+            <span>Live meteorological telemetry</span>
+          </div>
+          <div class="pill">
+            <span class="material-symbols-outlined text-[14px] text-[#38BDF8]">my_location</span>
+            <span>41.2995° N, 69.2401° E</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-2">Tashkent, Uzbekistan</h1>
+          <p class="text-sm sm:text-base font-medium text-[#94A3B8] flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-[#38BDF8]">calendar_today</span>
+            <span>Thursday, October 24 • 14:32 Local Time (UTC +5)</span>
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-8">
+          <div class="flex items-start">
+            <span class="hero-temp temp" data-c="24">24</span>
+            <span class="hero-unit unit">°C</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="pill pill-big">
+              <span class="material-symbols-outlined text-[#38BDF8]">partly_cloudy_day</span>
+              <span class="text-lg font-bold text-white">Partly Cloudy</span>
+            </div>
+            <span class="text-sm font-medium text-[#94A3B8]">Feels like <strong class="text-white"><span class="temp" data-c="26">26</span>°</strong> • Thermal index nominal</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="chip"><span class="material-symbols-outlined text-[16px] text-rose-400">arrow_upward</span>High: <strong><span class="temp" data-c="27">27</span>°</strong></div>
+          <div class="chip"><span class="material-symbols-outlined text-[16px] text-[#38BDF8]">arrow_downward</span>Low: <strong><span class="temp" data-c="18">18</span>°</strong></div>
+          <div class="chip"><span class="material-symbols-outlined text-[16px] text-cyan-300">dew_point</span>Dew point: <strong><span class="temp" data-c="12">12</span>°</strong></div>
+        </div>
+        <p class="text-base text-[#94A3B8] leading-relaxed max-w-xl">Pleasant autumn afternoon with high-altitude cirrus and a gentle northerly breeze. Clear air with minimal particulate dispersion.</p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a class="btn btn-main" href="#hourly-forecast">
+            <span>View detailed forecast</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+          <a class="btn btn-ghost" href="#weather-map">
+            <span class="material-symbols-outlined text-[18px] text-[#38BDF8]">radar</span>
+            <span>Radar stream</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <div class="hero-frame">
+          <div class="hero-inner">
+            <img class="hero-img" src="img/screen.png" width="500" height="375" alt="Sunlight breaking through storm clouds over a city skyline">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#080F1D] via-transparent to-black/30 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#080F1D]/60 via-transparent to-[#080F1D]/60 pointer-events-none"></div>
+            <div class="float-card" style="top:16px;right:16px">
+              <div class="mini-icon bg-amber-400/20 text-amber-300"><span class="material-symbols-outlined text-[18px]">wb_sunny</span></div>
+              <div>
+                <div class="label" style="font-size:10px">UV index</div>
+                <div class="text-xs font-bold text-white">4.2 <span class="text-amber-300 font-normal">(Moderate)</span></div>
+              </div>
+            </div>
+            <div class="float-card" style="bottom:16px;left:16px">
+              <div class="mini-icon bg-[#38BDF8]/20 text-[#38BDF8]"><span class="material-symbols-outlined text-[18px]">water_drop</span></div>
+              <div>
+                <div class="label" style="font-size:10px">Precipitation</div>
+                <div class="text-xs font-bold text-white">0% <span class="text-[#38BDF8] font-normal">(dry through midnight)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="max-w-7xl mx-auto flex flex-col gap-10">
+      <div class="head">
+        <div>
+          <div class="eyebrow"><span class="material-symbols-outlined text-[16px]">sensors</span>High-precision telemetry</div>
+          <h2>Today's Weather</h2>
+          <p>Sensor readings and environmental parameters</p>
+        </div>
+        <div class="pill"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>All 6 sensor nodes calibrated</span></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card reveal">
+          <div class="card-top"><span class="label">Relative humidity</span><div class="mini-icon bg-[#38BDF8]/10 text-[#38BDF8]"><span class="material-symbols-outlined text-[20px]">humidity_percentage</span></div></div>
+          <div class="flex items-baseline justify-between mb-3"><span class="big">65%</span><span class="badge ok">Optimal</span></div>
+          <div class="bar"><div class="bar-fill" style="--w:65%"></div></div>
+          <p class="note">Ideal range 40% – 60% • dew point nominal at <span class="temp" data-c="12">12</span>°</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="label">Wind &amp; gusts</span><div class="mini-icon bg-[#38BDF8]/10 text-[#38BDF8]"><span class="material-symbols-outlined text-[20px]">air</span></div></div>
+          <div class="flex items-center justify-between mb-2">
+            <div><span class="big">12</span><span class="text-sm font-semibold text-[#94A3B8] ml-1">km/h</span></div>
+            <div class="chip"><span class="material-symbols-outlined text-[16px] text-[#38BDF8]" style="transform:rotate(32deg)">navigation</span>NNE 32°</div>
+          </div>
+          <div class="foot"><span>Gusts up to <strong>18 km/h</strong></span><span class="text-emerald-400">Gentle breeze</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="label">Solar UV radiation</span><div class="mini-icon bg-amber-400/10 text-amber-300"><span class="material-symbols-outlined text-[20px]">wb_sunny</span></div></div>
+          <div class="flex items-baseline justify-between mb-3"><span class="big">4.2</span><span class="badge warn">Moderate</span></div>
+          <div class="uv-bar"><span style="left:38%"></span></div>
+          <div class="foot" style="border:0;padding:0"><span>Scale 1 – 11+</span><span>SPF 30 recommended</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="label">Visibility</span><div class="mini-icon bg-[#38BDF8]/10 text-[#38BDF8]"><span class="material-symbols-outlined text-[20px]">visibility</span></div></div>
+          <div class="flex items-baseline justify-between mb-2"><div><span class="big">10.0</span><span class="text-sm font-semibold text-[#94A3B8] ml-1">km</span></div><span class="badge ok">Max clarity</span></div>
+          <p class="note">Unobstructed view across the Chatkal mountain ridge.</p>
+          <div class="foot"><span>Haze factor: <strong>0.00</strong></span><span>Clean troposphere</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="label">Barometric pressure</span><div class="mini-icon bg-[#38BDF8]/10 text-[#38BDF8]"><span class="material-symbols-outlined text-[20px]">speed</span></div></div>
+          <div class="flex items-baseline justify-between mb-2"><div><span class="big">1013</span><span class="text-sm font-semibold text-[#94A3B8] ml-1">hPa</span></div><span class="text-xs font-semibold text-[#38BDF8]">Steady</span></div>
+          <p class="note">High-pressure cell keeping the air calm and stable.</p>
+          <div class="foot"><span>24h change: <strong>+0.4 hPa</strong></span><span>Nominal</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><span class="label">Sun position</span><span class="text-xs font-mono text-[#38BDF8] font-semibold">72% completed</span></div>
+          <div class="sun-arc">
+            <svg viewBox="0 0 200 80" fill="none">
+              <path d="M 20 70 A 80 50 0 0 1 180 70" stroke="#334155" stroke-dasharray="3 3" stroke-linecap="round" stroke-width="3"/>
+              <path d="M 20 70 A 80 50 0 0 1 145 35" stroke="#38BDF8" stroke-linecap="round" stroke-width="3.5"/>
+              <circle class="sun-dot" cx="145" cy="35" r="5" fill="#FBBF24"/>
+            </svg>
+            <span>4h 13m of sunlight left</span>
+          </div>
+          <div class="foot"><span>Dawn <strong>06:15</strong></span><span>Dusk <strong>18:45</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-plain" id="hourly-forecast">
+    <div class="max-w-7xl mx-auto flex flex-col gap-8">
+      <div class="head">
+        <div>
+          <div class="eyebrow"><span class="material-symbols-outlined text-[16px]">schedule</span>Predictive timeline</div>
+          <h2>Hourly Forecast</h2>
+          <p>Continuous 24-hour timeline</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="round-btn" data-dir="-1" aria-label="Scroll left"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+          <button class="round-btn" data-dir="1" aria-label="Scroll right"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+        </div>
+      </div>
+      <div class="hourly" id="hourly"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="max-w-7xl mx-auto flex flex-col gap-8">
+      <div>
+        <div class="eyebrow"><span class="material-symbols-outlined text-[16px]">calendar_view_week</span>Extended projection</div>
+        <h2 class="head-title">7-Day Forecast</h2>
+        <p class="head-text">Ensemble models across ECMWF &amp; GFS</p>
+      </div>
+      <div class="flex flex-col gap-3" id="days"></div>
+    </div>
+  </section>
+
+  <section class="band" id="weather-map">
+    <div class="max-w-7xl mx-auto flex flex-col gap-8">
+      <div class="head">
+        <div>
+          <div class="pill pill-live" style="margin-bottom:6px"><span class="w-2 h-2 rounded-full bg-[#38BDF8] animate-ping"></span><span>Live satellite radar</span></div>
+          <h2>Global Weather Map</h2>
+          <p>Satellite radar, temperature contours and wind vectors</p>
+        </div>
+        <div class="font-mono text-xs text-[#94A3B8] flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Feed latency: 45 sec</span></div>
+      </div>
+      <div class="map">
+        <svg class="map-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="pulse" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4"/>
+              <stop offset="70%" stop-color="#3b82f6" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#080F1D" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="warm" x1="0%" x2="100%" y1="0%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+              <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#1E293B" stroke-dasharray="3 4" stroke-width="0.8">
+            <line x1="0" x2="1200" y1="150" y2="150"/><line x1="0" x2="1200" y1="300" y2="300"/><line x1="0" x2="1200" y1="450" y2="450"/>
+            <line x1="200" x2="200" y1="0" y2="600"/><line x1="400" x2="400" y1="0" y2="600"/><line x1="600" x2="600" y1="0" y2="600"/><line x1="800" x2="800" y1="0" y2="600"/><line x1="1000" x2="1000" y1="0" y2="600"/>
+          </g>
+          <path d="M 120 160 Q 220 120 320 170 T 360 290 Q 260 370 200 460 Q 130 420 110 300 Z" fill="#0F1F35" stroke="#1E3A5F" stroke-width="1.5"/>
+          <path d="M 500 130 Q 640 100 730 160 T 830 270 Q 770 360 700 420 Q 560 360 500 210 Z" fill="#0F1F35" stroke="#1E3A5F" stroke-width="1.5"/>
+          <path d="M 850 150 Q 1040 110 1090 230 T 990 390 Q 910 410 860 310 Z" fill="#0F1F35" stroke="#1E3A5F" stroke-width="1.5"/>
+          <path d="M 930 430 Q 1040 400 1070 480 T 960 550 Z" fill="#0F1F35" stroke="#1E3A5F" stroke-width="1.5"/>
+          <ellipse cx="650" cy="220" rx="150" ry="75" fill="url(#pulse)"/>
+          <ellipse cx="270" cy="190" rx="100" ry="55" fill="url(#pulse)"/>
+          <ellipse cx="800" cy="260" rx="90" ry="50" fill="url(#warm)"/>
+          <path class="jet" d="M 100 200 Q 320 150 560 230 T 1060 190" fill="none" opacity="0.6" stroke="#38BDF8" stroke-dasharray="8 6" stroke-width="2.5"/>
+          <path class="jet" d="M 150 260 Q 400 220 660 310 T 1120 270" fill="none" opacity="0.4" stroke="#60A5FA" stroke-dasharray="6 6" stroke-width="1.5"/>
+        </svg>
+        <div id="beacons"></div>
+        <div class="layers">
+          <button class="layer active">Temperature</button>
+          <button class="layer">Precipitation</button>
+          <button class="layer">Wind</button>
+          <button class="layer">Clouds</button>
+        </div>
+        <div class="map-bottom">
+          <div class="flex items-center gap-3">
+            <button class="play" aria-label="Play"><span class="material-symbols-outlined text-[18px]">play_arrow</span></button>
+            <div class="flex items-center gap-2 font-mono text-xs text-[#94A3B8]">
+              <span class="live-tag">LIVE</span><span>+1h</span><span>+3h</span><span>+6h</span><span>+12h</span><span>+24h</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-[#94A3B8]">-20°C</span>
+            <div class="spectrum"></div>
+            <span class="font-mono text-xs text-[#94A3B8]">+45°C</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-plain" id="insights">
+    <div class="max-w-7xl mx-auto flex flex-col gap-10">
+      <div>
+        <div class="eyebrow"><span class="material-symbols-outlined text-[16px]">analytics</span>Deep diagnostics</div>
+        <h2 class="head-title">Weather Insights &amp; Analysis</h2>
+        <p class="head-text">Atmospheric diagnostics, air quality and environmental health</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card reveal flex flex-col justify-between">
+          <div>
+            <div class="mini-icon bg-blue-500/10 text-blue-400 mb-4"><span class="material-symbols-outlined text-[22px]">air</span></div>
+            <h3>Atmospheric Summary</h3>
+            <p class="note">A continental ridge over Central Asia keeps the air stable and clear. Air density is 1.218 kg/m³ with gentle laminar flow.</p>
+          </div>
+          <div class="foot"><span>Boundary: 1,850m</span><span class="text-[#38BDF8]">Stable</span></div>
+        </div>
+        <div class="card reveal flex flex-col justify-between">
+          <div>
+            <div class="card-top"><div class="mini-icon bg-emerald-500/10 text-emerald-400"><span class="material-symbols-outlined text-[22px]">eco</span></div><span class="badge ok">Good</span></div>
+            <div class="flex items-baseline gap-2 mb-2"><span class="big">34</span><span class="text-xs text-[#94A3B8]">US AQI</span></div>
+            <p class="note">Air quality is ideal for most people. Particulates are minimal thanks to clean northerly flow.</p>
+          </div>
+          <div class="foot"><span>PM2.5: <strong>8 µg</strong></span><span>PM10: <strong>16 µg</strong></span><span>O3: <strong>22 ppb</strong></span></div>
+        </div>
+        <div class="card reveal flex flex-col justify-between">
+          <div>
+            <div class="mini-icon bg-amber-500/10 text-amber-300 mb-4"><span class="material-symbols-outlined text-[22px]">wb_sunny</span></div>
+            <h3>Solar &amp; UV Guidance</h3>
+            <p class="note">Moderate UV peaks between 12:30 and 14:45. Sun protection is advised for fair skin during long exposure.</p>
+          </div>
+          <div class="foot"><span>Max index: <strong>4.2</strong></span><span class="text-amber-300">SPF 30</span></div>
+        </div>
+        <div class="card reveal flex flex-col justify-between">
+          <div>
+            <div class="mini-icon bg-[#38BDF8]/10 text-[#38BDF8] mb-4"><span class="material-symbols-outlined text-[22px]">water_drop</span></div>
+            <h3>Precipitation Outlook</h3>
+            <p class="note">Radar confidence of 98% for dry conditions over the next 48 hours. Showers may return Sunday afternoon.</p>
+          </div>
+          <div class="foot"><span>Accumulation: 0.0mm</span><span class="text-emerald-400">Dry</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+      <div class="lg:col-span-2 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="logo-box" style="width:32px;height:32px"><span class="material-symbols-outlined" style="font-size:20px">partly_cloudy_day</span></div>
+          <span class="text-xl font-bold tracking-wider text-white">WEATHERLY</span>
+        </div>
+        <p class="text-xs text-[#94A3B8] leading-relaxed max-w-sm">High-precision weather data and atmospheric intelligence, built for clarity and real-time use.</p>
+        <div class="pill w-fit"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="font-mono text-[11px]">All sensors operational</span></div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4>Forecast</h4>
+        <ul>
+          <li><a href="#hourly-forecast">Hourly</a></li>
+          <li><a href="#hourly-forecast">Extended 7-day</a></li>
+          <li><a href="#">Severe weather alerts</a></li>
+          <li><a href="#">Aviation &amp; jet stream</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4>Radar &amp; Maps</h4>
+        <ul>
+          <li><a href="#weather-map">Global satellite</a></li>
+          <li><a href="#weather-map">Precipitation radar</a></li>
+          <li><a href="#weather-map">Temperature contours</a></li>
+          <li><a href="#insights">Air quality index</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h4>API &amp; Research</h4>
+        <ul>
+          <li><a href="#">Developer API</a></li>
+          <li><a href="#">Historical climate data</a></li>
+          <li><a href="#">Atmospheric research</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-[#94A3B8]">
+      <div>© 2026 WEATHERLY. All rights reserved.</div>
+      <div class="flex items-center gap-6">
+        <a class="hover:text-white transition-colors" href="#">Privacy</a>
+        <a class="hover:text-white transition-colors" href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
